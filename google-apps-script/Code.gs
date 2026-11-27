@@ -2488,9 +2488,10 @@ function setupStatsSheet_(ss) {
   const rG = typeRow('Galerija', '=' + cap('CAPACITY_GALERIJA'), '=' + typePaid(GA), '=' + typeInvited(GA), '=' + typeActive(GA), C.galerija);
   const rAll = typeRow('SVE KARTE U PRODAJI', sumOf('B', rS, rG), sumOf('C', rS, rG), sumOf('D', rS, rG), sumOf('F', rS, rG), C.total);
   style(rAll, 1, 1, STATS_COLS, function (rg) { rg.setFontWeight('bold').setBorder(true, null, null, null, null, null, C.total.fg, SpreadsheetApp.BorderStyle.SOLID_MEDIUM); });
-  const svecanaReservations = function (extra) { return 'COUNTIFS(' + R('ticketType') + ', "' + S + '"' + extra + ')'; };
-  typeRow('Stolovi (svečane; jedna rezervacija = jedan sto od 8 mesta)', '=ROUNDUP(B' + rS + ' / 8)',
-    '=' + svecanaReservations(isStatus(STATUS.PAID)), '=' + svecanaReservations(isStatus(STATUS.INVITED)), '=' + svecanaReservations(active), C.svecana);
+  // Stolovi: koliko stolova od 8 mesta najmanje treba za zauzete svečane karte (više rezervacija deli sto).
+  const rT = typeRow('Stolovi — najmanje potrebno (zauzete svečane ÷ 8)', '=ROUNDUP(B' + rS + ' / 8)',
+    '=ROUNDUP(C' + rS + ' / 8)', '=ROUNDUP(D' + rS + ' / 8)', '=ROUNDUP(F' + rS + ' / 8)', C.svecana);
+  grid[rT - 1][4] = '=MAX(0, F' + rT + ' - C' + rT + ' - D' + rT + ')';
   grid[kpi - 1][5] = '=G' + rAll;
   blank();
 
