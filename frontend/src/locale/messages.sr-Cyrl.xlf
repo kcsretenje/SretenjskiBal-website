@@ -1207,9 +1207,9 @@
           <context context-type="linenumber">14,16</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="1808597989995408301" datatype="html">
-        <source>Za studentsku ulaznicu: u roku od 3 dana pošaljite fotografiju važeće studentske isprave odgovorom na mejl sa potvrdom ili na adresu <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/>, uz broj rezervacije iz tog mejla.</source>
-        <target>За студентску улазницу: у року од 3 дана пошаљите фотографију важеће студентске исправе одговором на мејл са потврдом или на адресу <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/>, уз број резервације из тог мејла.</target>
+      <trans-unit id="4010085282395752034" datatype="html">
+        <source>Za studentsku cenu: u roku od 24 sata pošaljite imejl na adresu <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/> sa fotografijom važeće studentske isprave i brojem rezervacije iz mejla sa potvrdom. Ukoliko ne pošaljete dokaz studentskog statusa, obračunaćemo kartu po redovnoj ceni.</source>
+        <target>За студентску цену: у року од 24 сата пошаљите имејл на адресу <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/> са фотографијом важеће студентске исправе и бројем резервације из мејла са потврдом. Уколико не пошаљете доказ студентског статуса, обрачунаћемо карту по редовној цени.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
           <context context-type="linenumber">17,19</context>
@@ -1359,17 +1359,17 @@
           <context context-type="linenumber">88,89</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="3928199275086669620" datatype="html">
-        <source>Studentska ulaznica je <x id="INTERPOLATION" equiv-text="{{ studentDiscount }}"/>% jeftinija od obične ulaznice za galeriju. Posle rezervacije odgovorite na mejl sa potvrdom i priložite fotografiju važeće studentske isprave, u roku od 3 dana. Dovoljno je da se vide ime i prezime, naziv škole ili fakulteta i datum važenja. Fotografiju brišemo odmah posle provere. Ako isprava ne stigne, važi redovna cena galerije.</source>
-        <target>Студентска улазница је <x id="INTERPOLATION" equiv-text="{{ studentDiscount }}"/>% јефтинија од обичне улазнице за галерију. После резервације одговорите на мејл са потврдом и приложите фотографију важеће студентске исправе, у року од 3 дана. Довољно је да се виде име и презиме, назив школе или факултета и датум важења. Фотографију бришемо одмах после провере. Ако исправа не стигне, важи редовна цена галерије.</target>
+      <trans-unit id="103551840368122172" datatype="html">
+        <source>Da biste kupili ulaznicu po studentskoj ceni, potrebno je da posle rezervacije pošaljete imejl na adresu <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/> i priložite fotografiju važeće studentske isprave, u roku od 24 sata. Dovoljno je da se vide ime i prezime, naziv škole ili fakulteta i datum važenja. Fotografiju brišemo odmah posle provere. Ukoliko ne pošaljete dokaz studentskog statusa, obračunaćemo kartu po redovnoj ceni.</source>
+        <target>Да бисте купили улазницу по студентској цени, потребно је да после резервације пошаљете имејл на адресу <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/> и приложите фотографију важеће студентске исправе, у року од 24 сата. Довољно је да се виде име и презиме, назив школе или факултета и датум важења. Фотографију бришемо одмах после провере. Уколико не пошаљете доказ студентског статуса, обрачунаћемо карту по редовној цени.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
           <context context-type="linenumber">93,94</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5946970432421837587" datatype="html">
-        <source>Imam važeću studentsku ispravu i poslaću njenu fotografiju u roku od 3 dana.</source>
-        <target>Имам важећу студентску исправу и послаћу њену фотографију у року од 3 дана.</target>
+      <trans-unit id="5957923560768322012" datatype="html">
+        <source>Imam važeću studentsku ispravu i poslaću njenu fotografiju u roku od 24 sata.</source>
+        <target>Имам важећу студентску исправу и послаћу њену фотографију у року од 24 сата.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
           <context context-type="linenumber">96,97</context>

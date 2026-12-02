@@ -321,11 +321,11 @@ describe('Apps Script (Code.gs)', () => {
       expect(cell(2, 'ticketType')).toBe('Galerija — studentska');
       expect(cell(2, 'amount')).toBe(126);
       const sr = gas.outbox.find((m) => m.to === 'ana@primer.si')!;
-      expect(sr.body).toContain('Izabrali ste studentsku ulaznicu.');
+      expect(sr.body).toContain('Da biste kupili ulaznicu po studentskoj ceni, u roku od 24 sata');
       expect(sr.body).toContain('Tip ulaznice: Galerija — studentska');
       const en = gas.outbox.find((m) => m.to === 'en@primer.si')!;
       expect(en.body).toContain('Ticket type: Gallery — student');
-      expect(en.body).toContain('attach a photo of your valid student ID');
+      expect(en.body).toContain('within 24 hours and attach a photo of your valid student ID');
       expect(gas.outbox.find((m) => m.to === 'ob@primer.si')!.body).not.toContain('student');
     });
 

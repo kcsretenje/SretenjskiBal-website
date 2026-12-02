@@ -236,7 +236,7 @@ describe('ReservationFormComponent', () => {
     expect(reservationOf(req).tickets).toEqual([{ ticketType: 'GALERIJA_STUDENT', count: 2 }]);
     req.flush({ ok: true, reservationNumber: '27002', guestMailSent: true });
     await render();
-    expect(el.textContent).toContain('Za studentsku ulaznicu: u roku od 3 dana pošaljite fotografiju');
+    expect(el.textContent).toContain('Za studentsku cenu: u roku od 24 sata pošaljite imejl');
   });
 
   it('polje „Drugo" za izvor prijave', async () => {

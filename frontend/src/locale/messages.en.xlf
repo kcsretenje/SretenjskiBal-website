@@ -2107,14 +2107,6 @@
           <context context-type="linenumber">245</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5946970432421837587" datatype="html">
-        <source>Imam važeću studentsku ispravu i poslaću njenu fotografiju u roku od 3 dana.</source>
-        <target>I have a valid student ID and will send a photo of it within 3 days.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
-          <context context-type="linenumber">96,97</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="6476147727561227512" datatype="html">
         <source>Potvrdite da imate važeću studentsku ispravu ili izaberite običnu ulaznicu za galeriju.</source>
         <target>Please confirm that you have a valid student ID, or choose a regular gallery ticket.</target>
@@ -2131,14 +2123,6 @@
           <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="3928199275086669620" datatype="html">
-        <source>Studentska ulaznica je <x id="INTERPOLATION" equiv-text="{{ studentDiscount }}"/>% jeftinija od obične ulaznice za galeriju. Posle rezervacije odgovorite na mejl sa potvrdom i priložite fotografiju važeće studentske isprave, u roku od 3 dana. Dovoljno je da se vide ime i prezime, naziv škole ili fakulteta i datum važenja. Fotografiju brišemo odmah posle provere. Ako isprava ne stigne, važi redovna cena galerije.</source>
-        <target>The student ticket is <x id="INTERPOLATION" equiv-text="{{ studentDiscount }}"/>% cheaper than a regular gallery ticket. After booking, reply to the confirmation email with a photo of your valid student ID within 3 days. Your name, school or university and the expiry date are enough. We delete the photo right after the check. If the ID does not arrive, the regular gallery price applies.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
-          <context context-type="linenumber">93,94</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="7839222020805414548" datatype="html">
         <source>Studentima <x id="percent" equiv-text="STUDENT_DISCOUNT_PERCENT"/>% popusta uz važeću studentsku ispravu.</source>
         <target>Students get <x id="percent" equiv-text="STUDENT_DISCOUNT_PERCENT"/>% off with a valid student ID.</target>
@@ -2147,12 +2131,28 @@
           <context context-type="linenumber">72</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="1808597989995408301" datatype="html">
-        <source>Za studentsku ulaznicu: u roku od 3 dana pošaljite fotografiju važeće studentske isprave odgovorom na mejl sa potvrdom ili na adresu <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/>, uz broj rezervacije iz tog mejla.</source>
-        <target>For a student ticket: within 3 days, send a photo of your valid student ID in reply to the confirmation email or to <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/>, quoting the reservation number from that email.</target>
+      <trans-unit id="4010085282395752034" datatype="html">
+        <source>Za studentsku cenu: u roku od 24 sata pošaljite imejl na adresu <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/> sa fotografijom važeće studentske isprave i brojem rezervacije iz mejla sa potvrdom. Ukoliko ne pošaljete dokaz studentskog statusa, obračunaćemo kartu po redovnoj ceni.</source>
+        <target>For the student price: within 24 hours, email <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/> with a photo of your valid student ID and the reservation number from the confirmation email. If you do not send proof of student status, the ticket will be charged at the regular price.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
           <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="103551840368122172" datatype="html">
+        <source>Da biste kupili ulaznicu po studentskoj ceni, potrebno je da posle rezervacije pošaljete imejl na adresu <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/> i priložite fotografiju važeće studentske isprave, u roku od 24 sata. Dovoljno je da se vide ime i prezime, naziv škole ili fakulteta i datum važenja. Fotografiju brišemo odmah posle provere. Ukoliko ne pošaljete dokaz studentskog statusa, obračunaćemo kartu po redovnoj ceni.</source>
+        <target>To buy a ticket at the student price, email <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/> within 24 hours of booking and attach a photo of your valid student ID. Your name, school or university and the expiry date are enough. We delete the photo right after the check. If you do not send proof of student status, the ticket will be charged at the regular price.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
+          <context context-type="linenumber">93,94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5957923560768322012" datatype="html">
+        <source>Imam važeću studentsku ispravu i poslaću njenu fotografiju u roku od 24 sata.</source>
+        <target>I have a valid student ID and will send a photo of it within 24 hours.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
+          <context context-type="linenumber">96,97</context>
         </context-group>
       </trans-unit>
     </body>

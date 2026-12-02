@@ -14,7 +14,7 @@
         <p class="note" i18n>Potvrdu sa ovim podacima poslali smo i na adresu {{ r.mailTo }}.</p>
       }
       @if (r.student) {
-        <p class="note" i18n>Za studentsku ulaznicu: u roku od 3 dana pošaljite fotografiju važeće studentske isprave odgovorom na mejl sa potvrdom ili na adresu {{ organizerEmail }}, uz broj rezervacije iz tog mejla.</p>
+        <p class="note" i18n>Za studentsku cenu: u roku od 24 sata pošaljite imejl na adresu {{ organizerEmail }} sa fotografijom važeće studentske isprave i brojem rezervacije iz mejla sa potvrdom. Ukoliko ne pošaljete dokaz studentskog statusa, obračunaćemo kartu po redovnoj ceni.</p>
       }
       <a class="text-link accent" routerLink="/" i18n>Na početnu</a>
     </div>
@@ -90,10 +90,10 @@
 
             @if (ticketType() === 'GALERIJA_STUDENT') {
               <div class="field">
-                <p class="field__hint" i18n>Studentska ulaznica je {{ studentDiscount }}% jeftinija od obične ulaznice za galeriju. Posle rezervacije odgovorite na mejl sa potvrdom i priložite fotografiju važeće studentske isprave, u roku od 3 dana. Dovoljno je da se vide ime i prezime, naziv škole ili fakulteta i datum važenja. Fotografiju brišemo odmah posle provere. Ako isprava ne stigne, važi redovna cena galerije.</p>
+                <p class="field__hint" i18n>Da biste kupili ulaznicu po studentskoj ceni, potrebno je da posle rezervacije pošaljete imejl na adresu {{ organizerEmail }} i priložite fotografiju važeće studentske isprave, u roku od 24 sata. Dovoljno je da se vide ime i prezime, naziv škole ili fakulteta i datum važenja. Fotografiju brišemo odmah posle provere. Ukoliko ne pošaljete dokaz studentskog statusa, obračunaćemo kartu po redovnoj ceni.</p>
                 <label class="checkbox">
                   <input type="checkbox" formControlName="studentConfirm" [attr.aria-invalid]="invalid(form.controls.studentConfirm) ? 'true' : null" aria-describedby="err-studentConfirm" />
-                  <span i18n>Imam važeću studentsku ispravu i poslaću njenu fotografiju u roku od 3 dana.</span>
+                  <span i18n>Imam važeću studentsku ispravu i poslaću njenu fotografiju u roku od 24 sata.</span>
                 </label>
                 @if (invalid(form.controls.studentConfirm)) { <span class="field__error" id="err-studentConfirm" i18n>Potvrdite da imate važeću studentsku ispravu ili izaberite običnu ulaznicu za galeriju.</span> }
               </div>

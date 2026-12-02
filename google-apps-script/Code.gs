@@ -165,7 +165,7 @@ const SETTINGS = [
   ['BALL_YEAR', '27', 'Dve cifre godine bala, početak broja rezervacije (27 → 27001, 27002…). Promenite pred sledeći bal.'],
   ['PRICE_SVECANA', 140, 'Cena karte Svečana (EUR). Iznos za uplatu se upisuje automatski kao predlog — pre slanja instrukcija možete ga promeniti.'],
   ['PRICE_GALERIJA', 70, 'Cena karte Galerija (EUR).'],
-  ['PRICE_GALERIJA_STUDENT', 63, 'Cena studentske karte za galeriju (EUR), 10% manje od obične. Ako student ne pošalje studentsku ispravu, pre slanja instrukcija upišite punu cenu u kolonu Iznos.'],
+  ['PRICE_GALERIJA_STUDENT', 63, 'Cena studentske karte za galeriju (EUR), 10% manje od obične. Ako student u roku od 24 sata ne pošalje studentsku ispravu, pre slanja instrukcija upišite punu cenu u kolonu Iznos.'],
   ['CAPACITY_SVECANA', 144, 'Broj mesta za Svečane karte (stolovi po 8). Koristi se samo za popunjenost u tabu Statistika.'],
   ['CAPACITY_GALERIJA', 70, 'Osnovni broj mesta na galeriji (obične i studentske karte zajedno). Koristi se samo za popunjenost u tabu Statistika.'],
   ['PAYMENT_DAYS', 3, 'Rok za uplatu u danima, računa se od dana slanja instrukcija za uplatu.'],
@@ -979,7 +979,7 @@ const MAIL = {
         const lines = [
           'Javićemo Vam se u roku od 3 dana sa detaljima za uplatu.',
         ];
-        if (x && x.student) lines.push('Izabrali ste studentsku ulaznicu. Molimo Vas da u roku od 3 dana odgovorite na ovaj mejl i priložite fotografiju važeće studentske isprave. Dovoljno je da se vide ime i prezime, naziv škole ili fakulteta i datum važenja; ostalo možete prekriti. Fotografiju koristimo samo za proveru i brišemo je odmah posle provere. Ako isprava ne stigne u roku, iznos za uplatu biće po redovnoj ceni galerije.');
+        if (x && x.student) lines.push('Da biste kupili ulaznicu po studentskoj ceni, u roku od 24 sata odgovorite na ovaj imejl (ili pišite na info@kcsretenje.si) i priložite fotografiju važeće studentske isprave. Dovoljno je da se vide ime i prezime, naziv škole ili fakulteta i datum važenja. Fotografiju brišemo odmah posle provere. Ukoliko ne pošaljete dokaz studentskog statusa, obračunaćemo kartu po redovnoj ceni.');
         return lines;
       },
     },
@@ -1028,7 +1028,7 @@ const MAIL = {
         const lines = [
           'V 3 dneh Vam bomo poslali podatke za plačilo.',
         ];
-        if (x && x.student) lines.push('Izbrali ste študentsko vstopnico. Prosimo, da v 3 dneh odgovorite na to sporočilo in priložite fotografijo veljavnega študentskega dokumenta. Dovolj je, da so vidni ime in priimek, ime šole ali fakultete in datum veljavnosti; ostalo lahko prekrijete. Fotografijo uporabimo samo za preverjanje in jo takoj po preverjanju izbrišemo. Če dokument ne prispe v roku, bo znesek za plačilo po redni ceni galerije.');
+        if (x && x.student) lines.push('Za nakup vstopnice po študentski ceni v 24 urah odgovorite na to sporočilo (ali pišite na info@kcsretenje.si) in priložite fotografijo veljavnega študentskega dokumenta. Dovolj je, da so vidni ime in priimek, ime šole ali fakultete in datum veljavnosti. Fotografijo izbrišemo takoj po preverjanju. Če dokazila o študentskem statusu ne pošljete, bomo vstopnico obračunali po redni ceni.');
         return lines;
       },
     },
@@ -1077,7 +1077,7 @@ const MAIL = {
         const lines = [
           'We will contact you within 3 days with the payment details.',
         ];
-        if (x && x.student) lines.push('You have chosen a student ticket. Please reply to this email within 3 days and attach a photo of your valid student ID. Your name, school or university and the expiry date are enough; you may cover everything else. We use the photo only for this check and delete it right after. If the ID does not arrive in time, the amount due will be the regular gallery price.');
+        if (x && x.student) lines.push('To buy your ticket at the student price, reply to this email (or write to info@kcsretenje.si) within 24 hours and attach a photo of your valid student ID. Your name, school or university and the expiry date are enough. We delete the photo right after the check. If you do not send proof of student status, the ticket will be charged at the regular price.');
         return lines;
       },
     },
