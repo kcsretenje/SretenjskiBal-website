@@ -141,12 +141,13 @@ describe('ReservationFormComponent', () => {
     expect(countCtrl().value).toBe(8);
   });
 
-  it('dva tipa ulaznica kao kartice sa cenom', async () => {
+  it('tri tipa ulaznica kao kartice sa cenom (studentska je 10% jeftinija od galerije)', async () => {
     await open();
     const cards = $$('.ticket').map((c) => [c.querySelector('.ticket__name')!.textContent!.trim(), c.querySelector('.ticket__price')!.textContent!.replace(/\s+/g, ' ').trim()]);
     expect(cards).toEqual([
       ['Svečana', '140 €'],
       ['Galerija', '70 €'],
+      ['Galerija — studentska', '63 €'],
     ]);
   });
 
@@ -220,6 +221,24 @@ describe('ReservationFormComponent', () => {
     expect(errors()).toContain('Bez saglasnosti ne možemo da primimo podatke o ishrani — uklonite ih ili potvrdite saglasnost.');
   });
 
+  it('studentska ulaznica: uputstvo za ispravu i obavezna potvrda, pa uputstvo i posle slanja', async () => {
+    await open();
+    await fillValid();
+    expect($('input[formcontrolname=studentConfirm]')).toBeNull();
+    await click(ticketRadios()[2]);
+    expect(el.textContent).toContain('fotografiju važeće studentske isprave');
+    await click('button[type=submit]');
+    noScript('create');
+    expect(errors()).toContain('Potvrdite da imate važeću studentsku ispravu ili izaberite običnu ulaznicu za galeriju.');
+    await click('input[formcontrolname=studentConfirm]');
+    await click('button[type=submit]');
+    const req = script('create');
+    expect(reservationOf(req).tickets).toEqual([{ ticketType: 'GALERIJA_STUDENT', count: 2 }]);
+    req.flush({ ok: true, reservationNumber: '27002', guestMailSent: true });
+    await render();
+    expect(el.textContent).toContain('Za studentsku ulaznicu: u roku od 3 dana pošaljite fotografiju');
+  });
+
   it('polje „Drugo" za izvor prijave', async () => {
     await open();
     expect($('[formcontrolname=sourceOther]')).toBeNull();
@@ -249,7 +268,7 @@ describe('ReservationFormComponent', () => {
       invoice: { needed: false },
       diet: 'Jedna osoba bez glutena.',
       dietConsent: true,
-      privacyPolicyVersion: '2026-10-28',
+      privacyPolicyVersion: '2026-12-02',
       note: 'Kupujem i za sestru, Maju Anić.',
       source: 'DRUSTVENE_MREZE',
       sourceOther: '',

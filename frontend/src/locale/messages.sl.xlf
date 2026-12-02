@@ -2107,6 +2107,54 @@
           <context context-type="linenumber">245</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5946970432421837587" datatype="html">
+        <source>Imam važeću studentsku ispravu i poslaću njenu fotografiju u roku od 3 dana.</source>
+        <target>Imam veljaven študentski dokument in bom v 3 dneh poslal/-a njegovo fotografijo.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
+          <context context-type="linenumber">96,97</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6476147727561227512" datatype="html">
+        <source>Potvrdite da imate važeću studentsku ispravu ili izaberite običnu ulaznicu za galeriju.</source>
+        <target>Potrdite, da imate veljaven študentski dokument, ali izberite običajno vstopnico za galerijo.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
+          <context context-type="linenumber">98,99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8257424668719142363" datatype="html">
+        <source>Galerija — studentska</source>
+        <target>Galerija — študentska</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.ts</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3928199275086669620" datatype="html">
+        <source>Studentska ulaznica je <x id="INTERPOLATION" equiv-text="{{ studentDiscount }}"/>% jeftinija od obične ulaznice za galeriju. Posle rezervacije odgovorite na mejl sa potvrdom i priložite fotografiju važeće studentske isprave, u roku od 3 dana. Dovoljno je da se vide ime i prezime, naziv škole ili fakulteta i datum važenja. Fotografiju brišemo odmah posle provere. Ako isprava ne stigne, važi redovna cena galerije.</source>
+        <target>Študentska vstopnica je <x id="INTERPOLATION" equiv-text="{{ studentDiscount }}"/>% cenejša od običajne vstopnice za galerijo. Po rezervaciji odgovorite na potrditveno sporočilo in priložite fotografijo veljavnega študentskega dokumenta, v 3 dneh. Dovolj je, da so vidni ime in priimek, ime šole ali fakultete in datum veljavnosti. Fotografijo izbrišemo takoj po preverjanju. Če dokument ne prispe, velja redna cena galerije.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
+          <context context-type="linenumber">93,94</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7839222020805414548" datatype="html">
+        <source>Studentima <x id="percent" equiv-text="STUDENT_DISCOUNT_PERCENT"/>% popusta uz važeću studentsku ispravu.</source>
+        <target>Študentom <x id="percent" equiv-text="STUDENT_DISCOUNT_PERCENT"/>% popusta ob veljavnem študentskem dokumentu.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/core/content/site-content.ts</context>
+          <context context-type="linenumber">72</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1808597989995408301" datatype="html">
+        <source>Za studentsku ulaznicu: u roku od 3 dana pošaljite fotografiju važeće studentske isprave odgovorom na mejl sa potvrdom ili na adresu <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/>, uz broj rezervacije iz tog mejla.</source>
+        <target>Za študentsko vstopnico: v 3 dneh pošljite fotografijo veljavnega študentskega dokumenta kot odgovor na potrditveno sporočilo ali na naslov <x id="INTERPOLATION" equiv-text="{{ organizerEmail }}"/>, s številko rezervacije iz tega sporočila.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/reservation/reservation-form.component.html</context>
+          <context context-type="linenumber">17,19</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -51,6 +51,9 @@ export const PROGRAM: ProgramItem[] = [
   { time: '22:00', until: '00:00', title: $localize`Koncert grupe Galija`, description: $localize`Glavni muzički deo večeri, kojim se bal završava.` },
 ];
 
+/** Popust za studentsku kartu za galeriju (u procentima). Cenu promeniti i u Google tabeli (PRICE_GALERIJA_STUDENT). */
+export const STUDENT_DISCOUNT_PERCENT = 10;
+
 /** priceCents: 0 znači da cena još nije određena (prikazuje se „Cena uskoro"). */
 /**
  * Isti tipovi kao u formi za rezervaciju (/rezervacija); forma odavde uzima i cene.
@@ -66,6 +69,7 @@ export const TICKETS: TicketType[] = [
     ],
     priceCents: 14000, ctaUrl: '/rezervacija', soldOut: false },
   { code: 'GALERIJA', name: $localize`Galerija`,
+    description: $localize`Studentima ${STUDENT_DISCOUNT_PERCENT}:percent:% popusta uz važeću studentsku ispravu.`,
     includes: [
       $localize`Kulturno-umetnički program i koncert grupe Galija`,
       $localize`Koktel posluženje i piće dobrodošlice`,
@@ -113,7 +117,7 @@ export const BALL_TRADITION_IMAGE: { src: string | null; alt: string; credit: st
 };
 
 /** Verzija teksta politike privatnosti. Menja se pri svakoj izmeni teksta; šalje se uz svaku formu kao dokaz šta je gost video. */
-export const PRIVACY_POLICY_VERSION = '2026-10-28';
+export const PRIVACY_POLICY_VERSION = '2026-12-02';
 
 /**
  * Podaci o organizatoru (upravljaču podataka) za politiku privatnosti i podnožje.

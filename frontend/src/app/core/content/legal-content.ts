@@ -27,7 +27,7 @@ const IP = {
 
 const privacySr: LegalDoc = {
   title: 'Politika privatnosti',
-  updated: 'Verzija od 28. oktobra 2026.',
+  updated: 'Verzija od 2. decembra 2026.',
   sections: [
     {
       h: '1. Ko je upravljač podataka',
@@ -42,6 +42,7 @@ const privacySr: LegalDoc = {
         head: ['Svrha', 'Podaci', 'Pravni osnov'],
         rows: [
           ['Rezervacija ulaznica', 'Ime i prezime, e-⁠adresa, telefon, vrsta i broj ulaznica, napomena, izvor informacije o balu, podaci za račun (ako ih tražite)', 'Izvršenje ugovora / radnje na Vaš zahtev pre ugovora (čl. 6(1)(b) GDPR)'],
+          ['Provera studentske isprave (samo za studentsku ulaznicu)', 'Fotografija studentske isprave koju pošaljete mejlom: ime i prezime, naziv škole ili fakulteta, datum važenja (ostalo možete prekriti)', 'Radnje na Vaš zahtev pre ugovora (čl. 6(1)(b) GDPR) — provera prava na studentsku cenu'],
           ['Ishrana i alergije (nije obavezno)', 'Slobodan tekst koji sami upišete; može otkriti zdravstveno stanje', 'Vaša izričita saglasnost (čl. 9(2)(a) GDPR); možete je opozvati u svakom trenutku'],
           ['Poruke putem kontakt-obrasca', 'Ime, e-⁠adresa, tekst poruke', 'Saglasnost (čl. 6(1)(a)); odgovor na Vaš upit (čl. 6(1)(b))'],
           ['Račun i knjigovodstvo', 'Podaci na računu', 'Zakonska obaveza (čl. 6(1)(c))'],
@@ -54,6 +55,7 @@ const privacySr: LegalDoc = {
       list: [
         'Podaci o rezervaciji: do 6 meseci nakon održavanja bala, osim podataka koje zakon traži da čuvamo (računi).',
         'Podaci o ishrani i alergijama: do 30 dana nakon bala, a ranije ako opozovete saglasnost.',
+        'Fotografija studentske isprave: briše se odmah posle provere; u tabeli ostaje samo oznaka da je isprava proverena.',
         'Poruke primljene putem kontakt-obrasca: do 12 meseci.',
         'Računi i knjigovodstvena dokumentacija: koliko propisuje zakon.',
       ],
@@ -103,7 +105,7 @@ const privacySr: LegalDoc = {
 
 const privacySl: LegalDoc = {
   title: 'Politika zasebnosti',
-  updated: 'Različica z dne 28. oktobra 2026',
+  updated: 'Različica z dne 2. decembra 2026',
   sections: [
     {
       h: '1. Upravljavec osebnih podatkov',
@@ -118,6 +120,7 @@ const privacySl: LegalDoc = {
         head: ['Namen', 'Podatki', 'Pravna podlaga'],
         rows: [
           ['Rezervacija vstopnic', 'Ime in priimek, e-⁠naslov, telefon, vrsta in število vstopnic, opomba, vir informacije o balu, podatki za račun (če ga zahtevate)', 'Izvajanje pogodbe / ukrepi na Vašo zahtevo pred sklenitvijo pogodbe (čl. 6(1)(b) GDPR)'],
+          ['Preverjanje študentskega dokumenta (samo za študentsko vstopnico)', 'Fotografija študentskega dokumenta, ki jo pošljete po e-pošti: ime in priimek, ime šole ali fakultete, datum veljavnosti (ostalo lahko prekrijete)', 'Ukrepi na Vašo zahtevo pred sklenitvijo pogodbe (čl. 6(1)(b) GDPR) — preverjanje pravice do študentske cene'],
           ['Prehrana in alergije (neobvezno)', 'Prosto besedilo, ki ga vnesete sami; lahko razkrije zdravstveno stanje', 'Vaša izrecna privolitev (čl. 9(2)(a) GDPR); prekličete jo lahko kadar koli'],
           ['Sporočila prek kontaktnega obrazca', 'Ime, e-⁠naslov, besedilo sporočila', 'Privolitev (čl. 6(1)(a)); odgovor na Vaše vprašanje (čl. 6(1)(b))'],
           ['Računi in računovodstvo', 'Podatki na računu', 'Zakonska obveznost (čl. 6(1)(c))'],
@@ -130,6 +133,7 @@ const privacySl: LegalDoc = {
       list: [
         'Podatki o rezervaciji: do 6 mesecev po balu, razen podatkov, ki jih moramo hraniti po zakonu (računi).',
         'Podatki o prehrani in alergijah: do 30 dni po plesu, prej, če privolitev prekličete.',
+        'Fotografija študentskega dokumenta: izbrišemo jo takoj po preverjanju; v tabeli ostane le oznaka, da je dokument preverjen.',
         'Sporočila iz kontaktnega obrazca: do 12 mesecev.',
         'Računi in računovodska dokumentacija: v skladu z zakonom.',
       ],
@@ -175,7 +179,7 @@ const privacySl: LegalDoc = {
 
 const privacyEn: LegalDoc = {
   title: 'Privacy Policy',
-  updated: 'Version dated 28 October 2026',
+  updated: 'Version dated 2 December 2026',
   sections: [
     {
       h: '1. Data controller',
@@ -190,6 +194,7 @@ const privacyEn: LegalDoc = {
         head: ['Purpose', 'Data', 'Legal basis'],
         rows: [
           ['Ticket reservations', 'Full name, email, phone, ticket type and number, note, how you heard about the ball, invoice details (if requested)', 'Performance of a contract / steps at your request before a contract (Art. 6(1)(b) GDPR)'],
+          ['Student ID check (student tickets only)', 'Photo of your student ID sent by email: name, school or university, expiry date (you may cover the rest)', 'Steps at your request before a contract (Art. 6(1)(b) GDPR) — checking eligibility for the student price'],
           ['Diet and allergies (optional)', 'Free text you enter yourself; it may reveal health information', 'Your explicit consent (Art. 9(2)(a) GDPR); you can withdraw it at any time'],
           ['Messages via the contact form', 'Name, email, message text', 'Consent (Art. 6(1)(a)); replying to your enquiry (Art. 6(1)(b))'],
           ['Invoices and accounting', 'Invoice data', 'Legal obligation (Art. 6(1)(c))'],
@@ -202,6 +207,7 @@ const privacyEn: LegalDoc = {
       list: [
         'Reservation data: up to 6 months after the ball, except data we are legally required to keep (invoices).',
         'Diet and allergy information: up to 30 days after the ball, or sooner if you withdraw consent.',
+        'Photo of your student ID: deleted right after the check; only a note that the ID was checked is kept.',
         'Contact form messages: up to 12 months.',
         'Invoices and accounting records: as required by law.',
       ],

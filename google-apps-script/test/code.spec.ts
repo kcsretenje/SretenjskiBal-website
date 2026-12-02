@@ -314,6 +314,21 @@ describe('Apps Script (Code.gs)', () => {
       expect(en.body).toContain('Ticket type: Gallery');
     });
 
+    it('studentska karta za galeriju: cena iz podešavanja, naziv u tabeli i uputstvo za ispravu u mejlu gostu', () => {
+      create(reservation({ tickets: [{ ticketType: 'GALERIJA_STUDENT', count: 2 }] }));
+      create(reservation({ locale: 'en', email: 'en@primer.si', tickets: [{ ticketType: 'GALERIJA_STUDENT', count: 1 }] }));
+      create(reservation({ email: 'ob@primer.si', tickets: [{ ticketType: 'GALERIJA', count: 1 }] }));
+      expect(cell(2, 'ticketType')).toBe('Galerija — studentska');
+      expect(cell(2, 'amount')).toBe(126);
+      const sr = gas.outbox.find((m) => m.to === 'ana@primer.si')!;
+      expect(sr.body).toContain('Izabrali ste studentsku ulaznicu.');
+      expect(sr.body).toContain('Tip ulaznice: Galerija — studentska');
+      const en = gas.outbox.find((m) => m.to === 'en@primer.si')!;
+      expect(en.body).toContain('Ticket type: Gallery — student');
+      expect(en.body).toContain('attach a photo of your valid student ID');
+      expect(gas.outbox.find((m) => m.to === 'ob@primer.si')!.body).not.toContain('student');
+    });
+
     it('potvrda rezervacije navodi sve goste i napomenu bez redova o gostima', () => {
       create(reservation({
         tickets: [{ ticketType: 'GALERIJA', count: 2 }],

@@ -118,7 +118,11 @@ const HEADERS = Object.keys(COL).map(function (k) { return COL[k]; });
 const DATE_KEYS = ['instructionsAt', 'deadline', 'reminderAt', 'paidAt', 'paymentConfirmedAt', 'closedAt'];
 
 /** Šifre su iste kao na sajtu i u backendu; nazivi su ono što se vidi u tabeli. */
-const TICKET_TYPES = { SVECANA: 'Svečana', GALERIJA: 'Galerija' };
+const TICKET_TYPES = { SVECANA: 'Svečana', GALERIJA: 'Galerija', GALERIJA_STUDENT: 'Galerija — studentska' };
+/** Galerijske karte (obična i studentska): ista mesta na galeriji, isto polje „Dodatno mesto" u tabu Gosti. */
+const GALLERY_TYPES = [TICKET_TYPES.GALERIJA, TICKET_TYPES.GALERIJA_STUDENT];
+function isGalleryType_(label) { return GALLERY_TYPES.indexOf(String(label || '').trim()) >= 0; }
+function isStudentType_(label) { return String(label || '').indexOf(TICKET_TYPES.GALERIJA_STUDENT) >= 0; }
 const SOURCES = {
   PREPORUKA: 'Preporuka prijatelja',
   DRUSTVENE_MREZE: 'Društvene mreže',
@@ -161,8 +165,9 @@ const SETTINGS = [
   ['BALL_YEAR', '27', 'Dve cifre godine bala, početak broja rezervacije (27 → 27001, 27002…). Promenite pred sledeći bal.'],
   ['PRICE_SVECANA', 140, 'Cena karte Svečana (EUR). Iznos za uplatu se upisuje automatski kao predlog — pre slanja instrukcija možete ga promeniti.'],
   ['PRICE_GALERIJA', 70, 'Cena karte Galerija (EUR).'],
+  ['PRICE_GALERIJA_STUDENT', 63, 'Cena studentske karte za galeriju (EUR), 10% manje od obične. Ako student ne pošalje studentsku ispravu, pre slanja instrukcija upišite punu cenu u kolonu Iznos.'],
   ['CAPACITY_SVECANA', 144, 'Broj mesta za Svečane karte (stolovi po 8). Koristi se samo za popunjenost u tabu Statistika.'],
-  ['CAPACITY_GALERIJA', 70, 'Osnovni broj mesta na galeriji. Koristi se samo za popunjenost u tabu Statistika.'],
+  ['CAPACITY_GALERIJA', 70, 'Osnovni broj mesta na galeriji (obične i studentske karte zajedno). Koristi se samo za popunjenost u tabu Statistika.'],
   ['PAYMENT_DAYS', 3, 'Rok za uplatu u danima, računa se od dana slanja instrukcija za uplatu.'],
   ['GRACE_DAYS', 1, 'Koliko dana posle podsetnika gost još može da plati. Sledećeg dana neplaćena rezervacija prelazi u ISTEKLO.'],
   ['ADMIN_EMAIL', 'info@kcsretenje.si', 'Adresa na koju stižu obaveštenja o novim rezervacijama i dnevni izveštaj o rokovima.'],
@@ -970,10 +975,12 @@ const MAIL = {
       subject: function (n) { return 'Rezervacija ' + n; },
       title: 'Rezervacija za prvi Sretenjski bal',
       intro: ['Zahvaljujemo Vam na rezervaciji ulaznica za prvi Sretenjski bal. Vaša rezervacija je evidentirana pod brojem:'],
-      outro: function () {
-        return [
+      outro: function (n, x) {
+        const lines = [
           'Javićemo Vam se u roku od 3 dana sa detaljima za uplatu.',
         ];
+        if (x && x.student) lines.push('Izabrali ste studentsku ulaznicu. Molimo Vas da u roku od 3 dana odgovorite na ovaj mejl i priložite fotografiju važeće studentske isprave. Dovoljno je da se vide ime i prezime, naziv škole ili fakulteta i datum važenja; ostalo možete prekriti. Fotografiju koristimo samo za proveru i brišemo je odmah posle provere. Ako isprava ne stigne u roku, iznos za uplatu biće po redovnoj ceni galerije.');
+        return lines;
       },
     },
     instructions: {
@@ -1017,10 +1024,12 @@ const MAIL = {
       subject: function (n) { return 'Rezervacija ' + n; },
       title: 'Rezervacija za prvi Sretenjski bal',
       intro: ['Zahvaljujemo se Vam za rezervacijo vstopnic za prvi Sretenjski bal. Vaša rezervacija je evidentirana pod številko:'],
-      outro: function () {
-        return [
+      outro: function (n, x) {
+        const lines = [
           'V 3 dneh Vam bomo poslali podatke za plačilo.',
         ];
+        if (x && x.student) lines.push('Izbrali ste študentsko vstopnico. Prosimo, da v 3 dneh odgovorite na to sporočilo in priložite fotografijo veljavnega študentskega dokumenta. Dovolj je, da so vidni ime in priimek, ime šole ali fakultete in datum veljavnosti; ostalo lahko prekrijete. Fotografijo uporabimo samo za preverjanje in jo takoj po preverjanju izbrišemo. Če dokument ne prispe v roku, bo znesek za plačilo po redni ceni galerije.');
+        return lines;
       },
     },
     instructions: {
@@ -1064,10 +1073,12 @@ const MAIL = {
       subject: function (n) { return 'Reservation ' + n; },
       title: 'Reservation for the first Sretenjski bal',
       intro: ['Thank you for reserving tickets for the first Sretenjski bal. Your reservation has been recorded under the number:'],
-      outro: function () {
-        return [
+      outro: function (n, x) {
+        const lines = [
           'We will contact you within 3 days with the payment details.',
         ];
+        if (x && x.student) lines.push('You have chosen a student ticket. Please reply to this email within 3 days and attach a photo of your valid student ID. Your name, school or university and the expiry date are enough; you may cover everything else. We use the photo only for this check and delete it right after. If the ID does not arrive in time, the amount due will be the regular gallery price.');
+        return lines;
       },
     },
     instructions: {
@@ -1105,8 +1116,9 @@ const MAIL = {
 
 /** Nazivi tipova karata u mejlovima gostima (u tabeli su uvek na srpskom). */
 const TICKET_TYPE_TRANSLATIONS = {
-  sl: { Svečana: 'Svečana vstopnica' },
-  en: { Svečana: 'Gala', Galerija: 'Gallery' },
+  // Studentska prva: „Galerija" bi inače zamenila i početak reči „Galerija — studentska".
+  sl: { Svečana: 'Svečana vstopnica', 'Galerija — studentska': 'Galerija — študentska' },
+  en: { Svečana: 'Gala', 'Galerija — studentska': 'Gallery — student', Galerija: 'Gallery' },
 };
 
 function localizeTickets_(text, lang) {
@@ -1126,6 +1138,7 @@ function sendGuestMail_(kind, r, settings, extra) {
   const k = m[kind];
   const n = String(r.number).trim();
   const x = extra || {};
+  if (kind === 'received') x.student = isStudentType_(r.ticketType);
   const details = [
     [m.labels.ticketType, localizeTickets_(r.ticketType, lang)],
     [m.labels.ticketCount, String(r.ticketCount)],
@@ -1549,7 +1562,7 @@ function upgradeGuestHeaders_(sheet) {
       const last = sheet.getLastRow();
       if (last > 1) {
         sheet.getRange(2, G.type + 1, last - 1, 1).getValues().forEach(function (v, r) {
-          if (String(v[0]).trim() === TICKET_TYPES.GALERIJA) sheet.getRange(r + 2, G.extra + 1).insertCheckboxes();
+          if (isGalleryType_(v[0])) sheet.getRange(r + 2, G.extra + 1).insertCheckboxes();
         });
       }
     }
@@ -1586,7 +1599,7 @@ function appendGuestRows_(rows) {
   sheet.getRange(start, 1, rows.length, GUEST_HEADERS.length).setValues(rows);
   // Galerijski gosti dobijaju polje „Dodatno mesto" za štikliranje.
   rows.forEach(function (row, i) {
-    if (String(row[G.type]).trim() === TICKET_TYPES.GALERIJA) sheet.getRange(start + i, G.extra + 1).insertCheckboxes();
+    if (isGalleryType_(row[G.type])) sheet.getRange(start + i, G.extra + 1).insertCheckboxes();
   });
 }
 
@@ -2396,7 +2409,7 @@ function setupStatsSheet_(ss) {
   const sumWaiting = function (key) {
     return waitingStatuses.map(function (st) { return 'SUMIFS(' + R(key) + isStatus(st) + ')'; }).join(' + ');
   };
-  const S = TICKET_TYPES.SVECANA, GA = TICKET_TYPES.GALERIJA;
+  const S = TICKET_TYPES.SVECANA, GA = TICKET_TYPES.GALERIJA, GS = TICKET_TYPES.GALERIJA_STUDENT;
   const typeActive = function (type) { return 'SUMIFS(' + R('ticketCount') + ', ' + R('ticketType') + ', "' + type + '"' + active + ')'; };
   const typePaid = function (type) { return 'SUMIFS(' + R('ticketCount') + ', ' + R('ticketType') + ', "' + type + '"' + isStatus(STATUS.PAID) + ')'; };
   const typeInvited = function (type) { return 'SUMIFS(' + R('ticketCount') + ', ' + R('ticketType') + ', "' + type + '"' + isStatus(STATUS.INVITED) + ')'; };
@@ -2485,7 +2498,9 @@ function setupStatsSheet_(ss) {
   const sumOf = function (col, a, b) { return '=' + col + a + ' + ' + col + b; };
   const rS = typeRow('Svečane', '=' + cap('CAPACITY_SVECANA'), '=' + typePaid(S), '=' + typeInvited(S), '=' + typeActive(S), C.svecana);
   // Računaju se samo karte u prodaji (svečane + galerija). Dodatna mesta na galeriji su za izvođače i ne ulaze u statistiku.
-  const rG = typeRow('Galerija', '=' + cap('CAPACITY_GALERIJA'), '=' + typePaid(GA), '=' + typeInvited(GA), '=' + typeActive(GA), C.galerija);
+  // Galerija = obične + studentske karte (ista mesta).
+  const both = function (f) { return '=' + f(GA) + ' + ' + f(GS); };
+  const rG = typeRow('Galerija', '=' + cap('CAPACITY_GALERIJA'), both(typePaid), both(typeInvited), both(typeActive), C.galerija);
   const rAll = typeRow('SVE KARTE U PRODAJI', sumOf('B', rS, rG), sumOf('C', rS, rG), sumOf('D', rS, rG), sumOf('F', rS, rG), C.total);
   style(rAll, 1, 1, STATS_COLS, function (rg) { rg.setFontWeight('bold').setBorder(true, null, null, null, null, null, C.total.fg, SpreadsheetApp.BorderStyle.SOLID_MEDIUM); });
   // Stolovi: koliko stolova od 8 mesta najmanje treba za zauzete svečane karte (više rezervacija deli sto).

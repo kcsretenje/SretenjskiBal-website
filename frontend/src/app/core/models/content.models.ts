@@ -71,7 +71,7 @@ export interface ContactPayload {
 }
 
 /** Šifre tipova ulaznica za rezervaciju — iste u backendu i u Google Apps Scriptu. */
-export type TicketTypeCode = 'SVECANA' | 'GALERIJA';
+export type TicketTypeCode = 'SVECANA' | 'GALERIJA' | 'GALERIJA_STUDENT';
 
 export type ReservationSource = 'PREPORUKA' | 'DRUSTVENE_MREZE' | 'RANIJI_DOLAZAK' | 'SAJT' | 'EMAIL' | 'DRUGO';
 

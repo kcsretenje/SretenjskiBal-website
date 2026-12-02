@@ -12,7 +12,7 @@ import { DOCUMENT } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { RouterLink } from '@angular/router';
-import { ORGANIZER, PRIVACY_POLICY_VERSION, TICKETS } from '../../core/content/site-content';
+import { ORGANIZER, PRIVACY_POLICY_VERSION, STUDENT_DISCOUNT_PERCENT, TICKETS } from '../../core/content/site-content';
 import { currentLocale } from '../../core/i18n/locale';
 import { CompanyCountry, ReservationPayload, ReservationSource, TicketTypeCode } from '../../core/models/content.models';
 import { FormsApiService, ScriptError } from '../../core/services/forms-api.service';
@@ -25,7 +25,17 @@ type Booking = 'open' | 'closed';
 export const TICKET_TYPE_OPTIONS: { value: TicketTypeCode; label: string }[] = [
   { value: 'SVECANA', label: $localize`Svečana` },
   { value: 'GALERIJA', label: $localize`Galerija` },
+  { value: 'GALERIJA_STUDENT', label: $localize`Galerija — studentska` },
 ];
+
+/** Cena u centima; studentska karta je obična galerija umanjena za STUDENT_DISCOUNT_PERCENT. */
+function priceCentsFor(code: TicketTypeCode): number {
+  if (code === 'GALERIJA_STUDENT') {
+    const base = TICKETS.find((x) => x.code === 'GALERIJA')?.priceCents ?? 0;
+    return Math.round((base * (100 - STUDENT_DISCOUNT_PERCENT)) / 100);
+  }
+  return TICKETS.find((x) => x.code === code)?.priceCents ?? 0;
+}
 
 export const SOURCE_OPTIONS: { value: ReservationSource; label: string }[] = [
   { value: 'PREPORUKA', label: $localize`Preporuka prijatelja` },
@@ -83,7 +93,7 @@ function newRequestId(): string {
 })
 export class ReservationFormComponent {
   protected readonly ticketTypes = TICKET_TYPE_OPTIONS.map((t) => {
-    const cents = TICKETS.find((x) => x.code === t.value)?.priceCents ?? 0;
+    const cents = priceCentsFor(t.value);
     return { ...t, cents, price: cents > 0 ? formatPrice(cents) : null };
   });
   protected readonly sources = SOURCE_OPTIONS;
@@ -95,7 +105,7 @@ export class ReservationFormComponent {
   /** Token Turnstile provere za sledeće slanje. */
   protected readonly captcha = signal<string | null>(null);
   protected readonly captchaFailed = signal(false);
-  protected readonly result = signal<{ number: string; ticketLabel: string; count: number; mailTo: string | null } | null>(null);
+  protected readonly result = signal<{ number: string; ticketLabel: string; count: number; mailTo: string | null; student: boolean } | null>(null);
 
   private readonly api = inject(FormsApiService);
   private readonly fb = inject(FormBuilder).nonNullable;
@@ -109,6 +119,8 @@ export class ReservationFormComponent {
   private requestId: string | null = null;
 
   protected readonly organizerName = ORGANIZER.name;
+  protected readonly organizerEmail = ORGANIZER.email;
+  protected readonly studentDiscount = STUDENT_DISCOUNT_PERCENT;
   protected readonly form = this.fb.group({
     firstName: ['', [Validators.required, personName, Validators.maxLength(60)]],
     lastName: ['', [Validators.required, personName, Validators.maxLength(60)]],
@@ -119,6 +131,7 @@ export class ReservationFormComponent {
     guests: this.fb.array<ReturnType<ReservationFormComponent['newGuest']>>([]),
     diet: ['', Validators.maxLength(1000)],
     dietConsent: [false, Validators.requiredTrue],
+    studentConfirm: [false, Validators.requiredTrue],
     note: ['', Validators.maxLength(2000)],
     invoiceNeeded: [false],
     company: this.fb.group({
@@ -175,7 +188,11 @@ export class ReservationFormComponent {
     };
     c.ticketCount.valueChanges.subscribe(syncGuests);
     // Promena tipa ulaznice menja najveći dozvoljeni broj (svečane: 8).
+    // Potvrda o studentskoj ispravi traži se samo za studentsku kartu.
+    c.studentConfirm.disable();
     c.ticketType.valueChanges.subscribe((type) => {
+      if (type === 'GALERIJA_STUDENT') c.studentConfirm.enable({ emitEvent: false });
+      else c.studentConfirm.disable({ emitEvent: false });
       const max = maxTicketsFor(type);
       if (Number.isInteger(c.ticketCount.value) && (c.ticketCount.value as number) > max) c.ticketCount.setValue(max);
       else c.ticketCount.updateValueAndValidity();
@@ -250,6 +267,7 @@ export class ReservationFormComponent {
           ticketLabel: this.ticketTypes.find((t) => t.value === payload.tickets[0].ticketType)?.label ?? '',
           count: payload.tickets[0].count,
           mailTo: res.guestMailSent ? payload.email : null,
+          student: payload.tickets[0].ticketType === 'GALERIJA_STUDENT',
         });
         setTimeout(() => {
           const el = this.successEl()?.nativeElement;

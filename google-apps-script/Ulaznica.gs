@@ -18,17 +18,17 @@ const TICKET_PDF_H = 720; // pt (10 in)
 const TICKET_PDF_TEXT = {
   sr: {
     title: 'Sretenjski bal', dateLabel: 'Datum', date: 'Subota, 13. februar 2027.', placeLabel: 'Lokacija', place: 'Narodni dom Maribor',
-    kicker: 'Ulaznica', types: { Svečana: 'Svečana ulaznica', Galerija: 'Ulaznica za galeriju' },
+    kicker: 'Ulaznica', types: { Svečana: 'Svečana ulaznica', Galerija: 'Ulaznica za galeriju', 'Galerija — studentska': 'Studentska ulaznica za galeriju' },
     of: 'od', reservation: 'rezervacija', show: 'Pokažite QR kod na ulazu.', file: 'Ulaznica',
   },
   sl: {
     title: 'Sretenjski bal', dateLabel: 'Datum', date: 'Sobota, 13. februar 2027', placeLabel: 'Kraj', place: 'Narodni dom Maribor',
-    kicker: 'Vstopnica', types: { Svečana: 'Svečana vstopnica', Galerija: 'Vstopnica za galerijo' },
+    kicker: 'Vstopnica', types: { Svečana: 'Svečana vstopnica', Galerija: 'Vstopnica za galerijo', 'Galerija — studentska': 'Študentska vstopnica za galerijo' },
     of: 'od', reservation: 'rezervacija', show: 'Na vhodu pokažite QR kodo.', file: 'Vstopnica',
   },
   en: {
     title: 'Sretenjski bal', dateLabel: 'Date', date: 'Saturday, 13 February 2027', placeLabel: 'Venue', place: 'Narodni dom Maribor',
-    kicker: 'Ticket', types: { Svečana: 'Gala ticket', Galerija: 'Gallery ticket' },
+    kicker: 'Ticket', types: { Svečana: 'Gala ticket', Galerija: 'Gallery ticket', 'Galerija — studentska': 'Student gallery ticket' },
     of: 'of', reservation: 'reservation', show: 'Show the QR code at the entrance.', file: 'Ticket',
   },
 };

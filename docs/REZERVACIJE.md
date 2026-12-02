@@ -464,6 +464,13 @@ na njegovom jeziku. Broj potvrde je broj rezervacije; nije račun.
 - Šablon „Sretenjski bal — šablon potvrde o uplati (ne brisati)" skripta sama napravi na Drajvu (ID u Script Properties
   kao `RECEIPT_TEMPLATE_ID`).
 
+## Studentska ulaznica za galeriju (od 2. 12. 2026)
+
+- Na sajtu postoji treći tip: **Galerija — studentska** (šifra `GALERIJA_STUDENT`), 10% jeftinija od galerije. Cena je u tabu Podešavanja (`PRICE_GALERIJA_STUDENT`, početno 63); na sajtu je popust u `STUDENT_DISCOUNT_PERCENT` (site-content.ts).
+- Studentske karte koriste ista mesta na galeriji: u Statistici se broje u red „Galerija" (kapacitet `CAPACITY_GALERIJA`).
+- Gost dobija u mejlu „Rezervacija N" uputstvo da odgovori na mejl i priloži fotografiju studentske isprave u roku od 3 dana.
+- Organizator: kad fotografija stigne, u kolonu „Komentar" upiše „isprava OK" i obriše mejl (i iz smeća). Ako isprava ne stigne u 3 dana, pre slanja instrukcija u koloni „Iznos" upiše punu cenu galerije.
+
 ## Karte za specijalne zvanice (bez forme i bez uplate)
 
 Za protokolarni sto ili goste koje pozivate (imena možda još ne znate):
