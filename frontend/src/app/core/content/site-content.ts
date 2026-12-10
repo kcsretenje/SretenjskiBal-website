@@ -14,8 +14,10 @@ export const EVENT: EventInfo = {
   year: 2027,
   title: 'Sretenjski bal',
   tagline: 'Kultura koja spaja.',
-  /** 18:30 po srednjoevropskom vremenu. */
-  startsAt: '2027-02-13T18:30:00+01:00',
+  /** 18:00 po srednjoevropskom vremenu (prijem gostiju). */
+  startsAt: '2027-02-13T18:00:00+01:00',
+  /** Kraj večeri (kraj koncerta grupe Galija) — za Google podatke o događaju. */
+  endsAt: '2027-02-14T00:00:00+01:00',
   city: 'Maribor',
   /** Upisati kad mesto bude potvrđeno; do tada sajt prikazuje „uskoro". */
   venueName: 'Narodni dom Maribor',
@@ -96,6 +98,17 @@ export const PERFORMERS: Performer[] = [
   { role: $localize`Glumac`, name: 'Nebojša Milovanović', photo: '/images/izvodjaci/nebojsa-milovanovic.jpg' },
   { role: $localize`Operska pevačica`, name: 'Anđela Nedeljković', photo: '/images/izvodjaci/andjela-nedeljkovic.jpg' },
   { role: $localize`Profesor harmonike`, name: 'Mile Viero', photo: '/images/izvodjaci/mile-viero.jpg' },
+];
+
+/**
+ * Izvođači koji još nisu na sajtu (čekaju fotografije), ali ih Google već vidi u podacima o događaju.
+ * Kad izvođač dobije fotografiju i uđe u PERFORMERS, obrisati ga odavde.
+ */
+export const UPCOMING_PERFORMERS: string[] = [
+  'Beobalet',
+  'Gudački kvartet Sare Mitić',
+  'SKD Maribor',
+  'Balet SNG Maribor',
 ];
 
 // Sakriveni dok ne stignu fotografije (vratiti u PERFORMERS):

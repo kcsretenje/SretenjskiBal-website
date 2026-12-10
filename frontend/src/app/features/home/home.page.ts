@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { SeoService } from '../../core/services/seo.service';
 import { SITE_URL } from '../../core/config/app.constants';
-import { EVENT } from '../../core/content/site-content';
+import { EVENT, PERFORMERS, TICKETS, UPCOMING_PERFORMERS } from '../../core/content/site-content';
 import { HeroSectionComponent } from './sections/hero.section';
 import { IntroSectionComponent } from './sections/intro.section';
 // import { EncounterSectionComponent } from './sections/encounter.section';
@@ -68,6 +68,7 @@ export class HomePage {
       name: `${e.title} ${e.year}`,
       description: e.tagline,
       startDate: e.startsAt,
+      endDate: e.endsAt,
       eventStatus: 'https://schema.org/EventScheduled',
       eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
       image: [`${SITE_URL}/brand/og-image.jpg`],
@@ -82,16 +83,27 @@ export class HomePage {
         },
       },
       organizer: { '@type': 'Organization', name: 'Kulturni centar Sretenje', url: SITE_URL },
-      offers: {
+      // Grupe (wide: true i oni koji čekaju fotografije) su PerformingGroup, pojedinci Person.
+      performer: [
+        ...PERFORMERS.filter((p) => p.name).map((p) => ({
+          '@type': p.wide ? 'PerformingGroup' : 'Person',
+          name: p.name,
+        })),
+        ...UPCOMING_PERFORMERS.map((name) => ({ '@type': 'PerformingGroup', name })),
+      ],
+      offers: TICKETS.filter((t) => t.priceCents > 0).map((t) => ({
         '@type': 'Offer',
+        name: t.name,
         url: `${SITE_URL}/karte`,
+        price: (t.priceCents / 100).toFixed(2),
+        priceCurrency: 'EUR',
         availability:
-          e.salesStatus === 'OPEN'
-            ? 'https://schema.org/InStock'
-            : e.salesStatus === 'SOLD_OUT'
-              ? 'https://schema.org/SoldOut'
+          t.soldOut || e.salesStatus === 'SOLD_OUT'
+            ? 'https://schema.org/SoldOut'
+            : e.salesStatus === 'OPEN'
+              ? 'https://schema.org/InStock'
               : 'https://schema.org/PreOrder',
-      },
+      })),
     });
   }
 }

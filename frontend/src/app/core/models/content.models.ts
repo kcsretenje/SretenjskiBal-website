@@ -7,6 +7,8 @@ export interface EventInfo {
   title: string;
   tagline: string;
   startsAt: string;
+  /** Kraj večeri (ISO), neobavezno. */
+  endsAt?: string;
   city: string;
   venueName: string | null;
   venueAddress: string | null;
