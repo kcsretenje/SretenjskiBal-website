@@ -2155,6 +2155,22 @@
           <context context-type="linenumber">96,97</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5486277410013265493" datatype="html">
+        <source>Sretenjski bal 2027 — Narodni dom Maribor, 13. februar</source>
+        <target>Sretenjski bal 2027 — Narodni dom Maribor, 13 February</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/home/home.page.ts</context>
+          <context context-type="linenumber">61</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8531585836840260833" datatype="html">
+        <source>Svečani bal sa večerom, kulturno-umetničkim programom i koncertom grupe Galija u Narodnom domu Maribor.</source>
+        <target>A formal ball with dinner, a cultural and artistic programme and a concert by Galija at Narodni dom Maribor.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/features/home/home.page.ts</context>
+          <context context-type="linenumber">69</context>
+        </context-group>
+      </trans-unit>
     </body>
   </file>
 </xliff>

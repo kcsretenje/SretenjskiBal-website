@@ -58,7 +58,7 @@ export class HomePage {
     const seo = inject(SeoService);
     const e = EVENT;
     seo.set({
-      title: $localize`Sretenjski bal`,
+      title: $localize`Sretenjski bal 2027 — Narodni dom Maribor, 13. februar`,
       description: $localize`Sretenjski bal, 13. februara 2027. u Mariboru. Kulturno-muzičko veče i početak jedne nove tradicije. Kultura koja spaja.`,
       path: '/',
     });
@@ -66,7 +66,7 @@ export class HomePage {
       '@context': 'https://schema.org',
       '@type': 'Event',
       name: `${e.title} ${e.year}`,
-      description: e.tagline,
+      description: $localize`Svečani bal sa večerom, kulturno-umetničkim programom i koncertom grupe Galija u Narodnom domu Maribor.`,
       startDate: e.startsAt,
       endDate: e.endsAt,
       eventStatus: 'https://schema.org/EventScheduled',
