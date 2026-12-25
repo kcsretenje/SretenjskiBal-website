@@ -93,7 +93,7 @@ describe('Apps Script (Code.gs)', () => {
 
   it('podrazumevani rokovi: 3 dana za uplatu, 1 dan posle podsetnika', () => {
     const def = Object.fromEntries(gas.get<[string, unknown][]>('SETTINGS').map(([k, v]) => [k, v]));
-    expect(def.PAYMENT_DAYS).toBe(3);
+    expect(def.PAYMENT_DAYS).toBe(1);
     expect(def.GRACE_DAYS).toBe(1);
   });
 

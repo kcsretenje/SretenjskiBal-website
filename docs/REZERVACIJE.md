@@ -115,7 +115,7 @@ Tabela → **Deli (Share)** → Opšti pristup → **Ograničeno (Restricted)** 
 | `BOOKING_OPEN` | ☑ = sajt prima rezervacije. **Početno je isključeno.** |
 | `BALL_YEAR` | Dve cifre godine bala, početak broja rezervacije: `27` → 27001, 27002… |
 | `PRICE_SVECANA`, `PRICE_GALERIJA` | Cene u evrima (140, 70). Po njima se iznos za uplatu upisuje automatski kao predlog. Ako cenu menjate, promenite je i na sajtu (`site-content.ts`, `TICKETS`). |
-| `PAYMENT_DAYS` | Rok za uplatu u danima od slanja instrukcija (7). |
+| `PAYMENT_DAYS` | Rok za uplatu u danima od slanja instrukcija (1). Važi vrednost iz tabele, ne iz koda. |
 | `GRACE_DAYS` | Dani posle podsetnika u kojima gost još može da plati (2). Sutradan rezervacija postaje ISTEKLO. |
 | `ADMIN_EMAIL` | Kome stižu nove rezervacije i dnevni izveštaj (info@kcsretenje.si). |
 | `REPLY_TO` | Kome gosti odgovaraju (info@kcsretenje.si). |
@@ -243,7 +243,7 @@ PLAĆENO, sivo ISTEKLO/OTKAZANO. Filtrom u zaglavlju lako izdvojite npr. sve koj
    ako treba (popust, dogovor), upišite drugi iznos.
 3. Kliknite bilo gde u redu → **Sretenjski bal → Pošalji instrukcije za uplatu (izabrani red)**.
    Prikazaće se kome se šalje, koji je iznos i koji je rok. Potvrdite sa **Da**.
-4. Skripta šalje mejl na jeziku gosta i sama upisuje datum slanja, rok (danas + 3 dana) i status
+4. Skripta šalje mejl na jeziku gosta i sama upisuje datum slanja, rok (danas + 1 dan) i status
    ČEKA NA UPLATU. Ako u kolonu „Rok za uplatu" ranije upišete datum, koristi se taj datum.
 
 Ako instrukcije šaljete sami iz Gmaila (šablon je u odeljku 4), u red ručno upišite **Datum slanja
@@ -379,7 +379,7 @@ otkazane se ne računaju. Delovi:
 > pregledali smo vašu rezervaciju broj **27001** ([broj] × [tip karte]).
 >
 > Iznos za uplatu: **[iznos] EUR**
-> Rok za uplatu: **[datum, 3 dana od danas]**
+> Rok za uplatu: **[datum, sutra]**
 > Primalac: [naziv i adresa]
 > IBAN: [broj računa]
 > Svrha uplate: **Sretenjski bal 27001**

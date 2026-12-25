@@ -168,7 +168,7 @@ const SETTINGS = [
   ['PRICE_GALERIJA_STUDENT', 63, 'Cena studentske karte za galeriju (EUR), 10% manje od obične. Ako student u roku od 24 sata ne pošalje studentsku ispravu, pre slanja instrukcija upišite punu cenu u kolonu Iznos.'],
   ['CAPACITY_SVECANA', 144, 'Broj mesta za Svečane karte (stolovi po 8). Koristi se samo za popunjenost u tabu Statistika.'],
   ['CAPACITY_GALERIJA', 70, 'Osnovni broj mesta na galeriji (obične i studentske karte zajedno). Koristi se samo za popunjenost u tabu Statistika.'],
-  ['PAYMENT_DAYS', 3, 'Rok za uplatu u danima, računa se od dana slanja instrukcija za uplatu.'],
+  ['PAYMENT_DAYS', 1, 'Rok za uplatu u danima, računa se od dana slanja instrukcija za uplatu.'],
   ['GRACE_DAYS', 1, 'Koliko dana posle podsetnika gost još može da plati. Sledećeg dana neplaćena rezervacija prelazi u ISTEKLO.'],
   ['ADMIN_EMAIL', 'info@kcsretenje.si', 'Adresa na koju stižu obaveštenja o novim rezervacijama i dnevni izveštaj o rokovima.'],
   ['REPLY_TO', 'info@kcsretenje.si', 'Adresa na koju gosti odgovaraju na automatske mejlove.'],
@@ -2124,7 +2124,7 @@ function menuSendPaymentInstructions() {
     'Poslati instrukcije za uplatu?\n\n' +
     'Rezervacija: ' + n + '\nGost: ' + r.fullName + ' <' + r.email + '>\n' +
     'Iznos: ' + formatAmount_(r.amount, settings.currency, 'sr') + '\n' +
-    'Rok: ' + (deadline ? Utilities.formatDate(deadline, sheetTimeZone_(), 'dd.MM.yyyy') + ' (iz tabele)' : settings.paymentDays + ' dana od danas') + '\n' +
+    'Rok: ' + (deadline ? Utilities.formatDate(deadline, sheetTimeZone_(), 'dd.MM.yyyy') + ' (iz tabele)' : settings.paymentDays + (settings.paymentDays === 1 ? ' dan' : ' dana') + ' od danas') + '\n' +
     'Jezik mejla: ' + r.locale;
   if (ui.alert('Instrukcije za uplatu', question, ui.ButtonSet.YES_NO) !== ui.Button.YES) return;
   try {
