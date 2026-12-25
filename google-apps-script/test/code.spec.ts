@@ -817,6 +817,19 @@ describe('Apps Script (Code.gs)', () => {
         expect(() => gas.ctx.addInvitedReservation_({ count: '0' })).toThrow(/Broj karata/);
       });
 
+      it('zvanice sa mejlom gosta (npr. giveaway): karte idu gostu, bez pomena uplate i bez potvrde čak i kad je upisano „Na račun"', () => {
+        setSetting('ADMIN_EMAIL', 'info@kcsretenje.si');
+        gas.ctx.addInvitedReservation_({ label: 'Giveaway', type: 'GALERIJA', count: '2', email: 'gost@example.com' });
+        gas.ctx.updateReservation_('27001', () => ({ amount: 140, paymentMethod: 'Na račun' }));
+        const sent = gas.ctx.sendPaymentConfirmationFor_('27001');
+        expect(sent.receipt).toBe(false);
+        const mail = gas.outbox.at(-1)!;
+        expect(mail.to).toBe('gost@example.com');
+        expect(mail.body).toContain('Sa zadovoljstvom Vam šaljemo ulaznice');
+        expect(mail.body).not.toContain('specijalne zvanice');
+        expect(mail.body).not.toMatch(/uplat/i);
+      });
+
       describe('potvrda o uplati: samo za uplatu na račun, uvek na slovenačkom', () => {
         const spyReceipt = () => {
           const calls: unknown[][] = [];

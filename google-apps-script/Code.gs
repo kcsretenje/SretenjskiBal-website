@@ -938,7 +938,7 @@ function sendPaymentConfirmationFor_(number) {
     let doc = null;
     let docError = '';
     try {
-      doc = paymentDocument_(r, settings, paidAt, tickets);
+      doc = invited ? null : paymentDocument_(r, settings, paidAt, tickets); // zvanice: nikad potvrda ni račun
     } catch (err) {
       docError = err.message;
       console.error('Potvrda/račun za ' + r.number + ' nije napravljen: ' + err.message);
@@ -968,7 +968,7 @@ const MAIL = {
   sr: {
     greeting: function (n) { return 'Poštovani/a ' + n + ','; },
     signoff: ['Srdačan pozdrav,', 'Kulturni centar Sretenje'],
-    tickets: { label: 'Ulaznica', of: 'od', code: 'Kod', pdf: 'Ulaznice su priložene i kao PDF, ako želite da ih sačuvate ili odštampate.', receipt: 'U prilogu je i potvrda o uplati.', invited: 'U nastavku su ulaznice za specijalne zvanice (bez uplate). Možete ih proslediti mejlom ili odštampati i uručiti lično.', invoice: 'U prilogu je i račun na ime Vaše firme.' },
+    tickets: { label: 'Ulaznica', of: 'od', code: 'Kod', pdf: 'Ulaznice su priložene i kao PDF, ako želite da ih sačuvate ili odštampate.', receipt: 'U prilogu je i potvrda o uplati.', invited: 'U nastavku su ulaznice za specijalne zvanice (bez uplate). Možete ih proslediti mejlom ili odštampati i uručiti lično.', gift: 'Sa zadovoljstvom Vam šaljemo ulaznice za prvi Sretenjski bal.', invoice: 'U prilogu je i račun na ime Vaše firme.' },
     upn: { title: 'Plaćanje QR kodom', text: 'Skenirajte kod u aplikaciji svoje banke (UPN QR, za račune u Sloveniji) — primalac, iznos, rok, referenca i svrha se popunjavaju sami.' },
     labels: { number: 'Broj rezervacije', ticketType: 'Tip ulaznice', ticketCount: 'Broj ulaznica', guests: 'Gosti', note: 'Napomena', diet: 'Alergije', amount: 'Iznos za uplatu', deadline: 'Rok za uplatu', payee: 'Primalac', iban: 'IBAN', bic: 'BIC/SWIFT', bank: 'Banka', purpose: 'Svrha uplate', reference: 'Referenca primaoca' },
     received: {
@@ -1017,7 +1017,7 @@ const MAIL = {
   sl: {
     greeting: function (n) { return 'Spoštovani/-a ' + n + ','; },
     signoff: ['Lep pozdrav,', 'Kulturni center Sretenje'],
-    tickets: { label: 'Vstopnica', of: 'od', code: 'Koda', pdf: 'Vstopnice so priložene tudi kot PDF, če jih želite shraniti ali natisniti.', receipt: 'V prilogi je tudi potrdilo o plačilu.', invited: 'Spodaj so vstopnice za posebne goste (brez plačila). Lahko jih posredujete po e-pošti ali natisnete in izročite osebno.', invoice: 'V prilogi je tudi račun, izdan na Vaše podjetje.' },
+    tickets: { label: 'Vstopnica', of: 'od', code: 'Koda', pdf: 'Vstopnice so priložene tudi kot PDF, če jih želite shraniti ali natisniti.', receipt: 'V prilogi je tudi potrdilo o plačilu.', invited: 'Spodaj so vstopnice za posebne goste (brez plačila). Lahko jih posredujete po e-pošti ali natisnete in izročite osebno.', gift: 'Z veseljem Vam pošiljamo vstopnice za prvi Sretenjski bal.', invoice: 'V prilogi je tudi račun, izdan na Vaše podjetje.' },
     upn: { title: 'Plačilo s kodo QR', text: 'Kodo skenirajte v mobilni banki (UPN QR) — prejemnik, znesek, rok, referenca in namen se izpolnijo sami.' },
     labels: { number: 'Številka rezervacije', ticketType: 'Vrsta vstopnice', ticketCount: 'Število vstopnic', guests: 'Gostje', note: 'Opomba', diet: 'Alergije', amount: 'Znesek za plačilo', deadline: 'Rok plačila', payee: 'Prejemnik', iban: 'IBAN', bic: 'BIC/SWIFT', bank: 'Banka', purpose: 'Namen plačila', reference: 'Referenca prejemnika' },
     received: {
@@ -1066,7 +1066,7 @@ const MAIL = {
   en: {
     greeting: function (n) { return 'Dear ' + n + ','; },
     signoff: ['Kind regards,', 'Kulturni centar Sretenje'],
-    tickets: { label: 'Ticket', of: 'of', code: 'Code', pdf: 'Your tickets are also attached as PDF files, should you wish to save or print them.', receipt: 'A payment confirmation is also attached.', invited: 'Below are the tickets for special guests (no payment). You can forward them by e-mail or print them and hand them over in person.', invoice: 'An invoice issued to your company is also attached.' },
+    tickets: { label: 'Ticket', of: 'of', code: 'Code', pdf: 'Your tickets are also attached as PDF files, should you wish to save or print them.', receipt: 'A payment confirmation is also attached.', invited: 'Below are the tickets for special guests (no payment). You can forward them by e-mail or print them and hand them over in person.', gift: 'We are delighted to send you your tickets for the first Sretenjski bal.', invoice: 'An invoice issued to your company is also attached.' },
     upn: { title: 'Pay by QR code', text: 'Scan the code in your banking app (UPN QR, for accounts at Slovenian banks) — payee, amount, due date, reference and purpose are filled in automatically.' },
     labels: { number: 'Reservation number', ticketType: 'Ticket type', ticketCount: 'Number of tickets', guests: 'Guests', note: 'Note', diet: 'Allergies', amount: 'Amount due', deadline: 'Payment deadline', payee: 'Payee', iban: 'IBAN', bic: 'BIC/SWIFT', bank: 'Bank', purpose: 'Payment reference', reference: 'Creditor reference' },
     received: {
@@ -1184,7 +1184,11 @@ function sendGuestMail_(kind, r, settings, extra) {
   // Potvrda o uplati ili račun za firmu (PDF, na slovenačkom) — pravi ga sendPaymentConfirmationFor_.
   const doc = tickets && x.document && x.document.blob ? x.document : null;
   let intro = kind === 'paid' && !tickets ? k.intro.slice(0, 1) : k.intro;
-  if (x.invited) intro = [m.tickets.invited].concat(intro.slice(1));
+  // ZVANICE: organizatoru (ADMIN_EMAIL) ide uputstvo da prosledi karte; gostu lično (npr. giveaway) tekst za njega.
+  if (x.invited) {
+    const toOrganizer = String(r.email || '').trim().toLowerCase() === String(settings.adminEmail || '').trim().toLowerCase();
+    intro = [toOrganizer ? m.tickets.invited : m.tickets.gift].concat(intro.slice(1));
+  }
   if (pdfs && pdfs.length) intro = intro.concat([m.tickets.pdf]);
   if (doc) intro = intro.concat([doc.kind === 'invoice' ? m.tickets.invoice : m.tickets.receipt]);
   const attachments = (pdfs || []).concat(doc ? [doc.blob] : []);

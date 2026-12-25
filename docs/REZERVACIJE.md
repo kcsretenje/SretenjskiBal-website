@@ -485,6 +485,11 @@ Za protokolarni sto ili goste koje pozivate (imena možda još ne znate):
 5. **Imena kasnije:** upišite ime i prezime umesto „Gost 1…" u tabu Gosti, obrišite datum u koloni
    „Datum slanja potvrde uplate" i ponovo pošaljite — ulaznice dobijaju imena, kodovi ostaju isti.
 
+### Poklonjene karte (npr. giveaway), kad je gost već popunio formu
+
+U njegovom redu u tabu Rezervacije promenite status u **ZVANICE** i iznos u **0**, pa pokrenite **Pošalji potvrdu uplate**.
+Ulaznice idu pravo na mejl gosta, bez pomena uplate i bez potvrde o uplati ili računa.
+
 ## Račun za firme i čuvanje na Drajvu
 
 Uz mejl sa ulaznicama ide **jedan** dokument, zavisno od reda u tabeli:
